@@ -1,0 +1,72 @@
+﻿@model LogisticsApp.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "რეგისტრაცია";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0">🚛 რეგისტრაცია</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Register" method="post">
+                    <div class="mb-3">
+                        <label asp-for="PersonalId" class="form-label fw-bold"></label>
+                        <input asp-for="PersonalId" class="form-control" placeholder="11-ნიშნა პირადი ნომერი"
+                               maxlength="11" inputmode="numeric" />
+                        <span asp-validation-for="PersonalId" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-bold"></label>
+                        <input asp-for="Password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label fw-bold"></label>
+                        <input asp-for="ConfirmPassword" class="form-control" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Role" class="form-label fw-bold"></label>
+                        <select asp-for="Role" class="form-select" id="roleSelect">
+                            <option value="">-- აირჩიე ტიპი --</option>
+                            <option value="Carrier">გადამზიდი</option>
+                            <option value="Dispatcher">დისპეჩერი</option>
+                        </select>
+                        <span asp-validation-for="Role" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3" id="companyField" style="display:none">
+                        <label asp-for="CompanyName" class="form-label fw-bold"></label>
+                        <input asp-for="CompanyName" class="form-control" placeholder="კომპანიის სახელი" id="companyInput" />
+                        <span asp-validation-for="CompanyName" class="text-danger small"></span>
+                    </div>
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+                    <button type="submit" class="btn btn-success w-100">რეგისტრაცია</button>
+                </form>
+                <hr />
+                <p class="text-center small mb-0">უკვე გაქვს ექაუნთი? <a asp-action="Login">შესვლა</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleCompany() {
+            var role = document.getElementById('roleSelect').value;
+            var companyField = document.getElementById('companyField');
+            var companyInput = document.getElementById('companyInput');
+            if (role === 'Dispatcher') {
+                companyField.style.display = 'block';
+                companyInput.required = true;
+            } else {
+                companyField.style.display = 'none';
+                companyInput.required = false;
+                companyInput.value = '';
+            }
+        }
+        document.getElementById('roleSelect').addEventListener('change', toggleCompany);
+        toggleCompany();
+    </script>
+}

@@ -1,0 +1,14 @@
+﻿@model LogisticsApp.Models.Listing
+
+@{
+    ViewData["Title"] = "წაშლა";
+}
+
+<h2>⚠️ დარწმუნებული ხარ?</h2>
+<p>განცხადება <strong>@Model.CargoName</strong> წაიშლება!</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">დიახ, წაშლა</button>
+    <a asp-action="Index" class="btn btn-secondary">გაუქმება</a>
+</form>

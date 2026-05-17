@@ -1,0 +1,116 @@
+﻿@model IEnumerable<LogisticsApp.Models.Listing>
+@{
+    ViewData["Title"] = "განცხადებები";
+}
+
+<div class="card mb-4 shadow-sm border-0">
+    <div class="card-body py-3">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label small fw-bold mb-1">საიდან</label>
+                <input type="text" name="fromCountry" class="form-control" placeholder="ქვეყანა / ქალაქი" value="@ViewBag.FromCountry" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold mb-1">სად</label>
+                <input type="text" name="toCountry" class="form-control" placeholder="ქვეყანა / ქალაქი" value="@ViewBag.ToCountry" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold mb-1">მინ. ფასი (₾)</label>
+                <input type="number" name="minPrice" class="form-control" placeholder="0" value="@ViewBag.MinPrice" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold mb-1">მისაბმელის ტიპი</label>
+                <select name="trailerType" class="form-select">
+                    <option value="">-- ყველა --</option>
+                    @foreach (var t in new[] { "ტენტი", "მაცივარი", "გაზის მისაბმელი", "ბენზინის მისაბმელი", "ევაკუატორი", "ღია მისაბმელი" })
+                    {
+                        <option value="@t" selected="@(ViewBag.TrailerType == t ? "selected" : null)">@t</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold mb-1">დალაგება</label>
+                <select name="sortBy" class="form-select">
+                    <option value="date_desc" selected="@(ViewBag.SortBy == null || ViewBag.SortBy == "date_desc" ? "selected" : null)">📅 თარიღი (ახალი)</option>
+                    <option value="date_asc" selected="@(ViewBag.SortBy == "date_asc" ? "selected" : null)">📅 თარიღი (ძველი)</option>
+                    <option value="price_asc" selected="@(ViewBag.SortBy == "price_asc" ? "selected" : null)">💰 ფასი (იაფი)</option>
+                    <option value="price_desc" selected="@(ViewBag.SortBy == "price_desc" ? "selected" : null)">💰 ფასი (ძვირი)</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">🔍 ძებნა</button>
+                <a href="/Listing" class="btn btn-outline-secondary w-100">✕</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5 text-muted">
+        <h4>განცხადებები არ მოიძებნა</h4>
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0" style="border-left: 4px solid #198754 !important;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="card-title mb-0 fw-bold">📦 @item.CargoName</h6>
+                            <div class="text-end ms-2">
+                                <div class="fw-bold text-success fs-5 lh-1">@item.Price ₾</div>
+                                <div class="text-muted small mt-1">📞 @item.ContactInfo</div>
+                            </div>
+                        </div>
+                        <hr class="my-2" />
+                        <p class="mb-1 small">
+                            📍 <strong>@item.FromCity, @item.FromCountry</strong>
+                            <span class="text-muted mx-1">→</span>
+                            <strong>@item.ToCity, @item.ToCountry</strong>
+                        </p>
+                        <p class="mb-1 small">🚛 ტიპი: @item.TrailerType</p>
+                        <p class="mb-1 small">⚖️ წონა: @item.Weight ტ</p>
+                        <p class="mb-1 small text-muted">🗓 გამოქვეყნდა: @item.CreatedAt.ToString("dd/MM/yyyy")</p>
+                        @if (!string.IsNullOrEmpty(item.Notes))
+                        {
+                            <p class="mb-1 small text-muted">📝 @item.Notes</p>
+                        }
+                        @if (!string.IsNullOrEmpty(item.DispatcherCompany))
+                        {
+                            <div class="mt-2">
+                                <a asp-action="ByDispatcher" asp-route-dispatcherId="@item.DispatcherId"
+                                   class="btn btn-outline-secondary btn-sm w-100">
+                                    🏢 @item.DispatcherCompany
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav class="mt-2 mb-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                    <a class="page-link" href="?page=@(ViewBag.CurrentPage - 1)&fromCountry=@ViewBag.FromCountry&toCountry=@ViewBag.ToCountry&minPrice=@ViewBag.MinPrice&trailerType=@ViewBag.TrailerType&sortBy=@ViewBag.SortBy">‹</a>
+                </li>
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="?page=@i&fromCountry=@ViewBag.FromCountry&toCountry=@ViewBag.ToCountry&minPrice=@ViewBag.MinPrice&trailerType=@ViewBag.TrailerType&sortBy=@ViewBag.SortBy">@i</a>
+                    </li>
+                }
+                <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                    <a class="page-link" href="?page=@(ViewBag.CurrentPage + 1)&fromCountry=@ViewBag.FromCountry&toCountry=@ViewBag.ToCountry&minPrice=@ViewBag.MinPrice&trailerType=@ViewBag.TrailerType&sortBy=@ViewBag.SortBy">›</a>
+                </li>
+            </ul>
+        </nav>
+    }
+}   

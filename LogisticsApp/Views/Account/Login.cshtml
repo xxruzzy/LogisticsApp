@@ -1,0 +1,32 @@
+﻿@model LogisticsApp.Models.LoginViewModel
+@{
+    ViewData["Title"] = "შესვლა";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0">🚛 შესვლა</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Login" method="post">
+                    <div class="mb-3">
+                        <label asp-for="PersonalId" class="form-label fw-bold"></label>
+                        <input asp-for="PersonalId" class="form-control" />
+                        <span asp-validation-for="PersonalId" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-bold"></label>
+                        <input asp-for="Password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+                    <button type="submit" class="btn btn-primary w-100">შესვლა</button>
+                </form>
+                <hr />
+                <p class="text-center small mb-0">ექაუნთი არ გაქვს? <a asp-action="Register">რეგისტრაცია</a></p>
+            </div>
+        </div>
+    </div>
+</div>

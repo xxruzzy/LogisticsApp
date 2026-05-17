@@ -1,0 +1,23 @@
+﻿@model LogisticsApp.Models.Listing
+
+@{
+    ViewData["Title"] = "დეტალები";
+}
+
+<h2>📦 @Model.CargoName</h2>
+
+<div class="card mt-3 p-4" style="max-width:600px">
+    <p>📍 <strong>საიდან:</strong> @Model.FromCity, @Model.FromCountry</p>
+    <p>🏁 <strong>სად:</strong> @Model.ToCity, @Model.ToCountry</p>
+    <p>⚖️ <strong>წონა:</strong> @Model.Weight ტონა</p>
+    <p>💰 <strong>ფასი:</strong> @Model.Price ₾</p>
+    <p>🚛 <strong>მისაბმელის ტიპი:</strong> @Model.TrailerType</p>
+
+    <p>📞 <strong>საკონტაქტო:</strong> @Model.ContactInfo</p>
+    @if (!string.IsNullOrEmpty(Model.Notes))
+    {
+        <p>📝 <strong>შენიშვნა:</strong> @Model.Notes</p>
+    }
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">← უკან</a>
