@@ -289,3 +289,4 @@ C:\Users\sasha\Desktop\New folder\LogisticsApp\LogisticsApp\obj\Debug\net10.0\re
 C:\Users\sasha\Desktop\New folder\LogisticsApp\LogisticsApp\obj\Debug\net10.0\LogisticsApp.pdb
 C:\Users\sasha\Desktop\New folder\LogisticsApp\LogisticsApp\obj\Debug\net10.0\LogisticsApp.genruntimeconfig.cache
 C:\Users\sasha\Desktop\New folder\LogisticsApp\LogisticsApp\obj\Debug\net10.0\ref\LogisticsApp.dll
+C:\Users\sasha\Desktop\New folder\LogisticsApp\LogisticsApp\obj\Debug\net10.0\LogisticsApp.sourcelink.json

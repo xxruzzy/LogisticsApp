@@ -113,10 +113,8 @@
                         <div class="modal-body">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-bold">წონა (ტონა) *</label>
-                                    <input name="Weight" type="number" step="0.1" min="0.1" max="100"
-                                           class="form-control" placeholder="მაგ: 20.5" required />
-                                    <div class="form-text text-muted">შეიყვანე ტონებში (მაქს. 100 ტ)</div>
+                                    <label class="form-label fw-bold">ტვირთის სახელი *</label>
+                                    <input name="CargoName" class="form-control" required />
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label fw-bold">მისაბმელის ტიპი *</label>
@@ -152,7 +150,9 @@
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label fw-bold">წონა (ტონა) *</label>
-                                    <input name="Weight" type="number" step="0.1" min="0" class="form-control" required />
+                                    <input name="Weight" type="number" step="0.1" min="0.1" max="100"
+                                           class="form-control" placeholder="მაგ: 20.5" required />
+                                    <div class="form-text text-muted">შეიყვანე ტონებში (მაქს. 100 ტ)</div>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label fw-bold">ფასი (₾) *</label>
@@ -191,8 +191,6 @@
                     <img src="~/images/GTU.png" alt="GTU" height="160"
                          style="filter: brightness(0) invert(1);"
                          onerror="this.style.display='none'" />
-
-                    
                 </div>
                 <div class="col-md-6 text-center mb-2 mb-md-0">
                     <div style="color: #adb5bd;">© 2026 საბაკალავრო ნაშრომი</div>

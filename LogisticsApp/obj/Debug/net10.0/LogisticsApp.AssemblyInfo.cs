@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LogisticsApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bcf2f5746b45a3b14085452647b82d59d04a1b72")]
 [assembly: System.Reflection.AssemblyProductAttribute("LogisticsApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LogisticsApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
