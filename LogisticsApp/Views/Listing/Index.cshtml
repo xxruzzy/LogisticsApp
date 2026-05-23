@@ -82,10 +82,20 @@ else
                         @if (!string.IsNullOrEmpty(item.DispatcherCompany))
                         {
                             <div class="mt-2">
-                                <a asp-action="ByDispatcher" asp-route-dispatcherId="@item.DispatcherId"
-                                   class="btn btn-outline-secondary btn-sm w-100">
-                                    🏢 @item.DispatcherCompany
-                                </a>
+                                @if (User.Identity!.IsAuthenticated)
+                                {
+                                    <a asp-action="ByDispatcher" asp-route-dispatcherId="@item.DispatcherId"
+                                       class="btn btn-outline-secondary btn-sm w-100">
+                                        🏢 @item.DispatcherCompany
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-outline-secondary btn-sm w-100"
+                                            onclick="showLoginAlert()">
+                                        🏢 @item.DispatcherCompany
+                                    </button>
+                                }
                             </div>
                         }
                     </div>
@@ -113,4 +123,11 @@ else
             </ul>
         </nav>
     }
-}   
+}  
+@section Scripts {
+    <script>
+        function showLoginAlert() {
+            alert('კომპანიის განცხადებების სანახავად გთხოვთ შეხვიდეთ თქვენს ექაუნთზე!');
+        }
+    </script>
+}
